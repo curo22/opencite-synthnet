@@ -461,7 +461,7 @@ export class ResearchHubPage {
   async invokePeerVerify(claim, domain) {
     const reqPacket = {
       protocol: "nsdeploy-action-bridge/v1",
-      callerOrigin: typeof window !== "undefined" ? window.location.origin : "http://localhost:8081",
+      callerOrigin: typeof window !== "undefined" ? window.location.origin : "https://synthnet-research-hub.vercel.app",
       targetOrigin: PEER_VERIFIER_ORIGIN,
       action: "verify_claim",
       arguments: { claim, domain }

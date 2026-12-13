@@ -21,7 +21,7 @@
     },
 
     "link_labels": {
-        "http://127.0.0.1:8080/opencite_verifier": "OpenCite Verifier Node"
+        "https://opencite-verifier.vercel.app/opencite_verifier": "OpenCite Verifier Node"
     },
 
     "commondefs": {
@@ -97,7 +97,7 @@ How to work:
                 "website_search_research_briefs",
                 "website_draft_synthesis_report",
                 "website_publish_verified_brief",
-                "http://127.0.0.1:8080/opencite_verifier"
+                "https://opencite-verifier.vercel.app/opencite_verifier"
             ]
         }
     ]

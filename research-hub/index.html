@@ -23,7 +23,7 @@
         <a href="#inspector">Peer Inspector</a>
         <a href="#archive">Published Briefs</a>
         <a href="#assistant">Agent Runtime</a>
-        <a id="peer-verifier-link" href="http://127.0.0.1:8080/" target="_blank" rel="noopener noreferrer">Open OpenCite (Site A)</a>
+        <a id="peer-verifier-link" href="https://opencite-verifier.vercel.app/" target="_blank" rel="noopener noreferrer">Open OpenCite (Site A)</a>
         <button type="button" id="open-byok-btn" class="btn-config">Model &amp; API Key (BYOK)</button>
       </nav>
     </div>
@@ -92,7 +92,7 @@
       <div class="manifest-links">
         <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
         <a href="./synthnet_research_hub.network.json" target="_blank" rel="noopener">synthnet_research_hub.network.json</a>
-        <a href="http://127.0.0.1:8080/agent-manifest.json" target="_blank" rel="noopener">Peer: OpenCite Manifest</a>
+        <a href="https://opencite-verifier.vercel.app/agent-manifest.json" target="_blank" rel="noopener">Peer: OpenCite Manifest</a>
         <span class="stat-inline">Archived Briefs <strong id="archived-count">1</strong></span>
         <span class="stat-inline">Workbench State <strong id="hub-state-version">v1</strong></span>
       </div>
@@ -162,7 +162,7 @@
               <g id="node-hub" class="topo-node">
                 <rect x="14" y="22" width="112" height="64" rx="8" />
                 <text x="70" y="47" text-anchor="middle" class="node-title">SynthNet (B)</text>
-                <text x="70" y="67" text-anchor="middle" class="node-sub">localhost:8081</text>
+                <text x="70" y="67" text-anchor="middle" class="node-sub">synthnet-research-hub.vercel.app</text>
               </g>
 
               <g id="node-consent" class="topo-node">
@@ -174,7 +174,7 @@
               <g id="node-verifier" class="topo-node">
                 <rect x="330" y="22" width="116" height="64" rx="8" />
                 <text x="388" y="47" text-anchor="middle" class="node-title">OpenCite (A)</text>
-                <text x="388" y="67" text-anchor="middle" class="node-sub">127.0.0.1:8080</text>
+                <text x="388" y="67" text-anchor="middle" class="node-sub">opencite-verifier.vercel.app</text>
               </g>
 
               <g id="node-report" class="topo-node">
@@ -205,13 +205,13 @@
         </div>
 
         <div id="inspector-target-presets" class="preset-row" role="group" aria-label="Quick peer URLs">
-          <button type="button" class="preset-chip" data-inspect-url="http://127.0.0.1:8080/opencite_verifier">Audit Site A (OpenCite Verifier)</button>
-          <button type="button" class="preset-chip" data-inspect-url="http://localhost:8081/synthnet_research_hub">Self-Audit Site B (SynthNet Hub)</button>
+          <button type="button" class="preset-chip" data-inspect-url="https://opencite-verifier.vercel.app/opencite_verifier">Audit Site A (OpenCite Verifier)</button>
+          <button type="button" class="preset-chip" data-inspect-url="https://synthnet-research-hub.vercel.app/synthnet_research_hub">Self-Audit Site B (SynthNet Hub)</button>
         </div>
 
         <form id="inspector-form" class="inspector-form">
           <label for="inspector-url-input" class="sr-only">External Agentic Website or Network URL</label>
-          <input id="inspector-url-input" type="url" value="http://127.0.0.1:8080/opencite_verifier" placeholder="https://peer.example/network_name or http://127.0.0.1:8080/opencite_verifier">
+          <input id="inspector-url-input" type="url" value="https://opencite-verifier.vercel.app/opencite_verifier" placeholder="https://peer.example/network_name or https://opencite-verifier.vercel.app/opencite_verifier">
           <button type="submit" id="run-inspector-btn" class="btn-primary">Inspect Peer Site</button>
         </form>
 

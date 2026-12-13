@@ -2,8 +2,8 @@
 // Designed so judges can evaluate live hallucinated-DOI detection, retraction catching,
 // and Web Crypto ECDSA P-256 signature verification in 10 seconds without an API key.
 
-export const PEER_VERIFIER_ORIGIN = "http://127.0.0.1:8080";
-export const PEER_NETWORK_URL = "http://127.0.0.1:8080/opencite_verifier";
+export const PEER_VERIFIER_ORIGIN = "https://opencite-verifier.vercel.app";
+export const PEER_NETWORK_URL = "https://opencite-verifier.vercel.app/opencite_verifier";
 
 export const PROVIDER_PRESETS = [
   {

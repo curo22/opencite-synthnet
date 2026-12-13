@@ -14,7 +14,7 @@ import {
   signProvenanceReceipt,
   verifyProvenanceReceipt
 } from "../js/trust-kit.js";
-import { RESEARCH_PRESETS } from "../js/research-demos.js";
+import { PEER_NETWORK_URL, PEER_VERIFIER_ORIGIN, RESEARCH_PRESETS } from "../js/research-demos.js";
 import { StubDocument } from "./stub_document.mjs";
 import { StubOption } from "./stub_option.mjs";
 import { ScriptedModel } from "./scripted_model.mjs";
@@ -81,9 +81,9 @@ test("B1: network passes validation, declares partner OpenCite, and keeps partne
   assert.deepEqual(validateNetwork(loaded.network).errors, []);
   assert.equal(loaded.network.findFrontMan(), loaded.manifest.networks[0].front_man);
   assert.equal(loaded.manifest.peer_policy.mode, "closed");
-  assert.ok(loaded.manifest.allowed_peers.includes("http://127.0.0.1:8080"));
+  assert.ok(loaded.manifest.allowed_peers.includes(new URL(PEER_VERIFIER_ORIGIN).origin));
   const front = loaded.network.getAgentSpec(loaded.network.findFrontMan());
-  assert.ok(front.tools.includes("http://127.0.0.1:8080/opencite_verifier"));
+  assert.ok(front.tools.includes(PEER_NETWORK_URL));
   assert.ok(front.instructions.includes("Partner tools ask another site's assistant"));
   assert.ok(front.instructions.includes("always give its link from website_get_hub_state"));
 });

@@ -65,7 +65,7 @@ export class VerifierPage {
       mission: readText("#verifier-mission"),
       scoringPolicy: readText("#scoring-policy"),
       partnerHubName: partnerEl ? String(partnerEl.textContent || "").trim() : "SynthNet Research Hub",
-      partnerHubUrl: partnerEl ? (partnerEl.href || partnerEl.getAttribute("href") || "http://localhost:8081/") : "http://localhost:8081/"
+      partnerHubUrl: partnerEl ? (partnerEl.href || partnerEl.getAttribute("href") || "https://synthnet-research-hub.vercel.app/") : "https://synthnet-research-hub.vercel.app/"
     };
   }
 

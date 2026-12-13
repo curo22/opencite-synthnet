@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynthNet Research Hub | Cross-Origin Scientific Synthesis &amp; Provenance Workbench</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/hub-app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <div>
+          <div class="brand-name">SynthNet Research Hub</div>
+          <div class="brand-sub">Site B · Cross-Origin Synthesis, ECDSA Verifier &amp; Agentic Peer Inspector</div>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#workspace">Synthesis Workbench</a>
+        <a href="#inspector">Peer Inspector</a>
+        <a href="#archive">Published Briefs</a>
+        <a href="#assistant">Agent Runtime</a>
+        <a id="peer-verifier-link" href="http://127.0.0.1:8080/" target="_blank" rel="noopener noreferrer">Open OpenCite (Site A)</a>
+        <button type="button" id="open-byok-btn" class="btn-config">Model &amp; API Key (BYOK)</button>
+      </nav>
+    </div>
+  </header>
+
+  <aside id="byok-drawer" class="drawer-backdrop" hidden aria-label="BYOK Model and API Key Settings">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2>Live LLM Configuration (BYOK)</h2>
+        <button type="button" id="close-byok-btn" class="drawer-close" aria-label="Close settings">Close</button>
+      </div>
+      <p class="drawer-note">Compatible with any OpenAI-format inference gateway with browser CORS enabled. Your API key is stored exclusively in this origin's <code>localStorage</code>, sent only to your chosen router, and never shared with OpenCite or any peer site.</p>
+
+      <div class="drawer-field">
+        <label for="byok-provider-select">Inference Router Preset</label>
+        <select id="byok-provider-select">
+          <option value="otari">Mozilla Otari (Recommended · https://api.otari.ai/api/v1)</option>
+          <option value="openrouter">OpenRouter (https://openrouter.ai/api/v1)</option>
+          <option value="openai">OpenAI (https://api.openai.com/v1)</option>
+          <option value="custom">Custom OpenAI-Compatible Gateway</option>
+        </select>
+      </div>
+
+      <div class="drawer-field">
+        <label for="byok-base-url">Router Base URL</label>
+        <input id="byok-base-url" type="url" value="https://api.otari.ai/api/v1" placeholder="https://api.otari.ai/api/v1">
+      </div>
+
+      <div class="drawer-field">
+        <label for="byok-model">Model Identifier</label>
+        <input id="byok-model" type="text" value="alibaba/qwen3.8-flash" placeholder="alibaba/qwen3.8-flash">
+      </div>
+
+      <div class="drawer-field">
+        <label for="byok-api-key">API Key (leave blank to use Instant Demo Mode)</label>
+        <input id="byok-api-key" type="password" autocomplete="off" placeholder="otk_... or sk-...">
+      </div>
+
+      <div class="drawer-actions">
+        <button type="button" id="save-byok-btn" class="btn-primary">Save &amp; Activate Router</button>
+        <button type="button" id="clear-byok-btn" class="btn-secondary">Clear Key &amp; Return to Instant Demo</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="container">
+    <section class="intro-bar">
+      <h1>Cross-Origin Scientific Synthesis &amp; Cryptographic Citation Audit</h1>
+      <p id="hub-mission">SynthNet discovers external OpenCite Verifier Node (Site A) manifests over CORS, enforces an interactive Zero-Trust Consent Gate, audits claims against live OpenAlex &amp; Crossref registries via Action Bridge, and verifies Web Crypto ECDSA P-256 signatures locally.</p>
+
+      <div class="mode-strip">
+        <fieldset class="mode-switch">
+          <legend class="sr-only">Execution Mode</legend>
+          <label class="mode-option">
+            <input type="radio" name="run-mode" id="mode-demo-radio" value="demo" checked>
+            <span>Instant Demo Mode (No Key Needed)</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="run-mode" id="mode-byok-radio" value="byok">
+            <span>Live LLM Mode (BYOK)</span>
+          </label>
+        </fieldset>
+        <span id="active-mode-status" class="mode-status">Active: Instant Demo Mode (No API key required · Live Cross-Origin Bridge + OpenAlex/Crossref + ECDSA)</span>
+      </div>
+
+      <div class="manifest-links">
+        <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+        <a href="./synthnet_research_hub.network.json" target="_blank" rel="noopener">synthnet_research_hub.network.json</a>
+        <a href="http://127.0.0.1:8080/agent-manifest.json" target="_blank" rel="noopener">Peer: OpenCite Manifest</a>
+        <span class="stat-inline">Archived Briefs <strong id="archived-count">1</strong></span>
+        <span class="stat-inline">Workbench State <strong id="hub-state-version">v1</strong></span>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace-grid" aria-label="Cross-origin synthesis workbench">
+      <!-- Left column: Audit Presets + Consent Gate + Cited Report + Tamper-Testable ECDSA Receipts -->
+      <div class="left-column">
+        <div class="panel">
+          <h2>Launch Cross-Site Literature Audit &amp; Synthesis</h2>
+          <p class="panel-desc">Click any preset below (no API key required) to test live cross-origin discovery, Zero-Trust Consent approval, hallucinated-DOI &amp; retraction detection, and Web Crypto ECDSA P-256 verification:</p>
+
+          <div id="demo-preset-list" class="preset-list">
+            <button type="button" class="preset-btn preset-featured" data-preset-id="preset-hallucination-audit">Preset 1 (Adversarial Audit): Catch Hallucinated Nature DOI (404) &amp; Retracted Lancet Paper Live</button>
+            <button type="button" class="preset-btn" data-preset-id="preset-agentic-web">Preset 2 (Protocol Security): Browser-Native Agentic Web CORS &amp; BYOK Credential Isolation</button>
+            <button type="button" class="preset-btn" data-preset-id="preset-open-science">Preset 3 (Open Science): Replication Crisis (Science 2015), FAIR Metadata &amp; Retraction Hygiene</button>
+          </div>
+
+          <div id="inline-consent-gate" class="consent-box" hidden role="region" aria-label="Zero-Trust Cross-Origin Consent Gate">
+            <div class="consent-title">Zero-Trust Cross-Origin Consent Gate — Visitor Approval Required</div>
+            <p id="consent-target-info"></p>
+            <div class="consent-actions">
+              <button type="button" id="consent-allow-btn" class="btn-primary">Allow Cross-Origin Contact</button>
+              <button type="button" id="consent-decline-btn" class="btn-secondary">Decline Contact</button>
+            </div>
+          </div>
+
+          <form id="research-form" class="research-form">
+            <label for="research-question-input">Research Question, Literature Excerpt, or DOIs to Audit</label>
+            <textarea id="research-question-input" rows="3" placeholder="Paste any claim or DOI (e.g., Audit clinical claim citing doi:10.1016/S0140-6736(20)31180-6 or doi:10.1038/s41586-025-99999-x)..."></textarea>
+
+            <div class="form-footer">
+              <label class="checkbox-label">
+                <input type="checkbox" id="auto-consent-toggle">
+                <span>Auto-approve cross-origin consent for subsequent runs in this session</span>
+              </label>
+              <button type="submit" id="run-research-btn" class="btn-primary">Run Cross-Site Audit &amp; Synthesis</button>
+            </div>
+            <p id="hub-error" class="error-text" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head-row">
+            <h2>Synthesized Brief &amp; Cryptographic Provenance Receipts</h2>
+            <button type="button" id="publish-brief-btn" class="btn-secondary" disabled>Publish &amp; Archive Brief</button>
+          </div>
+          <div id="report-output" class="report-box">
+            Select any research audit preset above or enter a custom question to trigger cross-origin discovery, Zero-Trust Consent, live citation verification, and ECDSA P-256 signature checks.
+          </div>
+          <div id="receipts-grid" class="receipts-grid" aria-label="Signed OpenCite Provenance Receipts"></div>
+        </div>
+      </div>
+
+      <!-- Right column: Visual Agent Protocol & Provenance Topology Inspector -->
+      <aside class="right-column" aria-labelledby="topology-heading">
+        <div class="panel topology-panel">
+          <h2 id="topology-heading">Agent Protocol &amp; Cryptographic Topology</h2>
+          <p id="topology-status-text" class="topology-status">Ready: Select an adversarial audit preset or enter a research question</p>
+
+          <div class="topology-stage">
+            <svg viewBox="0 0 460 220" class="topology-svg" role="img" aria-label="SynthNet and OpenCite cross-origin protocol topology">
+              <line id="edge-discover" class="topo-edge" x1="125" y1="54" x2="195" y2="54" />
+              <line id="edge-verify" class="topo-edge" x1="265" y1="54" x2="330" y2="54" />
+              <path id="edge-return" class="topo-edge" d="M 387 88 L 387 156 L 274 156" fill="none" />
+
+              <g id="node-hub" class="topo-node">
+                <rect x="14" y="22" width="112" height="64" rx="8" />
+                <text x="70" y="47" text-anchor="middle" class="node-title">SynthNet (B)</text>
+                <text x="70" y="67" text-anchor="middle" class="node-sub">localhost:8081</text>
+              </g>
+
+              <g id="node-consent" class="topo-node">
+                <rect x="195" y="22" width="70" height="64" rx="8" />
+                <text x="230" y="47" text-anchor="middle" class="node-title">Consent</text>
+                <text x="230" y="67" text-anchor="middle" class="node-sub">Zero-Trust</text>
+              </g>
+
+              <g id="node-verifier" class="topo-node">
+                <rect x="330" y="22" width="116" height="64" rx="8" />
+                <text x="388" y="47" text-anchor="middle" class="node-title">OpenCite (A)</text>
+                <text x="388" y="67" text-anchor="middle" class="node-sub">127.0.0.1:8080</text>
+              </g>
+
+              <g id="node-report" class="topo-node">
+                <rect x="112" y="124" width="162" height="64" rx="8" />
+                <text x="193" y="149" text-anchor="middle" class="node-title">ECDSA P-256 Verify</text>
+                <text x="193" y="169" text-anchor="middle" class="node-sub">Web Crypto + Citations</text>
+              </g>
+            </svg>
+          </div>
+
+          <h3 class="sub-heading">Live Cross-Origin Protocol Telemetry (JSON)</h3>
+          <div id="protocol-log-list" class="packet-list">
+            Trigger an audit above to capture live cross-origin discovery, Zero-Trust Consent, Action Bridge payloads, and ECDSA P-256 verification packets.
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Upgrade 3: Reusable Community Infrastructure — Live Agentic Peer Inspector -->
+    <section id="inspector" class="section-block" aria-labelledby="inspector-heading">
+      <div class="panel">
+        <div class="panel-head-row">
+          <div>
+            <h2 id="inspector-heading">Live Agentic Peer Inspector (Community Interoperability Diagnostic)</h2>
+            <p class="panel-desc">Test any Worldwide Agentic Web URL directly from your browser: validates <code>agent-manifest.json</code>, CORS headers, portable <code>.network.json</code> graph, <code>.well-known</code> discovery, live Action Bridge iframe handshake, and ECDSA P-256 provenance keys.</p>
+          </div>
+          <button type="button" id="export-inspector-btn" class="btn-secondary" disabled>Export Audit JSON</button>
+        </div>
+
+        <div id="inspector-target-presets" class="preset-row" role="group" aria-label="Quick peer URLs">
+          <button type="button" class="preset-chip" data-inspect-url="http://127.0.0.1:8080/opencite_verifier">Audit Site A (OpenCite Verifier)</button>
+          <button type="button" class="preset-chip" data-inspect-url="http://localhost:8081/synthnet_research_hub">Self-Audit Site B (SynthNet Hub)</button>
+        </div>
+
+        <form id="inspector-form" class="inspector-form">
+          <label for="inspector-url-input" class="sr-only">External Agentic Website or Network URL</label>
+          <input id="inspector-url-input" type="url" value="http://127.0.0.1:8080/opencite_verifier" placeholder="https://peer.example/network_name or http://127.0.0.1:8080/opencite_verifier">
+          <button type="submit" id="run-inspector-btn" class="btn-primary">Inspect Peer Site</button>
+        </form>
+
+        <div id="inspector-output" class="inspector-output">
+          Enter any Agentic Website or network URL above and click "Inspect Peer Site" to run a 6-point browser-native compliance and Action Bridge handshake check.
+        </div>
+      </div>
+    </section>
+
+    <section id="archive" class="section-block" aria-labelledby="archive-heading">
+      <h2 id="archive-heading">Published &amp; Cryptographically Backed Research Briefs</h2>
+      <div class="table-scroll">
+        <table class="archive-table">
+          <thead>
+            <tr>
+              <th>Brief ID</th>
+              <th>Research Topic</th>
+              <th>Domain</th>
+              <th>Bound OpenCite Receipts</th>
+              <th>Execution Mode</th>
+              <th>Published At (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="archive-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant section-block" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask SynthNet Research Hub</h2>
+      <p>Official Worldwide Agentic Web browser runtime mounted below. Configure an Otari, OpenRouter, or OpenAI key in AI model settings to run conversational multi-agent handoffs directly to OpenCite Verifier Node.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "opencite_verifier",
+      "front_man": "opencite_verifier_agent",
+      "aliases": [
+        "opencite_verifier",
+        "opencite_verifier_agent"
+      ],
+      "url": "opencite_verifier"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "synthnet_research_hub",
+      "front_man": "synthnet_orchestrator",
+      "aliases": [
+        "synthnet_research_hub",
+        "synthnet_orchestrator"
+      ],
+      "url": "synthnet_research_hub"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

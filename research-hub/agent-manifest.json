@@ -1,0 +1,83 @@
+{
+  "brand": "SynthNet Research Hub",
+  "networks": [
+    {
+      "name": "synthnet_research_hub",
+      "front_man": "synthnet_orchestrator",
+      "hocon": "./synthnet_research_hub.network.json",
+      "description": "Synthesize open research briefs and cross-audit citations, fabricated DOIs, and retractions with OpenCite Verifier Node.",
+      "tags": [
+        "agentified-website",
+        "open-science",
+        "research-synthesis",
+        "cross-site-agents"
+      ],
+      "sample_queries": [
+        "Ask OpenCite Verifier Node to audit DOI 10.1016/S0140-6736(20)31180-6 and DOI 10.1038/s41586-025-99999-x for retraction or fabrication.",
+        "Search SynthNet built-in research presets for AI literature review hallucination audits.",
+        "Draft a synthesis report on Open Science reproducibility backed by verified OpenCite receipts.",
+        "Can you submit my manuscript directly to arXiv or pay journal APC fees?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "synthnet_research_hub",
+    "front_man": "synthnet_orchestrator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "synthnet_research_hub",
+        "front_man": "synthnet_orchestrator",
+        "aliases": [
+          "synthnet_research_hub",
+          "synthnet_orchestrator"
+        ],
+        "url": "synthnet_research_hub"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_hub_state",
+      "search_research_briefs",
+      "draft_synthesis_report",
+      "publish_verified_brief"
+    ]
+  }
+}

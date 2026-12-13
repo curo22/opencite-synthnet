@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "synthnet_research_hub",
+  "front_man": "synthnet_orchestrator",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

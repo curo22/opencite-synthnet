@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenCite Verifier Node | Cryptographic Citation &amp; Retraction Auditor</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/verifier-app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">OC</span>
+        <div>
+          <div class="brand-name">OpenCite Verifier Node</div>
+          <div class="brand-sub">Site A · Live OpenAlex/Crossref Citation Auditor &amp; ECDSA P-256 Signer</div>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#workbench">Verification Workbench</a>
+        <a href="#corpus">Reference Corpus</a>
+        <a href="#ledger">Provenance Ledger</a>
+        <a href="#assistant">Agent Runtime</a>
+        <a id="partner-hub-link" href="http://localhost:8081/" target="_blank" rel="noopener noreferrer">Open SynthNet Hub (Site B)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-bar">
+      <h1>Live Citation Integrity &amp; Cryptographic Provenance Node</h1>
+      <p id="verifier-mission">OpenCite audits scholarly claims and DOIs in real time against OpenAlex and Crossref registries, catches LLM-hallucinated 404 DOIs and formally retracted papers, and issues Web Crypto ECDSA P-256 signed Provenance Receipts.</p>
+      <p id="scoring-policy" class="muted-line">Integrity policy: Verified live publications include citation counts and Open Access URLs; retracted studies and non-existent DOIs trigger zero-score high-risk alerts; every receipt carries a FIPS 180-4 SHA-256 canonical digest and P-256 signature.</p>
+      <div class="manifest-links">
+        <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+        <a href="./opencite_verifier.network.json" target="_blank" rel="noopener">opencite_verifier.network.json</a>
+        <a href="./bridge/agent-manifest.json" target="_blank" rel="noopener">bridge/agent-manifest.json</a>
+        <span class="stat-inline">ECDSA Signer <strong id="issuer-key-id">initializing…</strong></span>
+        <span class="stat-inline">Fallback Snapshot <strong id="corpus-count">9</strong></span>
+        <span class="stat-inline">Ledger Entries <strong id="ledger-count">1</strong></span>
+        <span class="stat-inline">State <strong id="state-version">v1</strong></span>
+      </div>
+    </section>
+
+    <section id="workbench" class="workbench-grid" aria-labelledby="workbench-heading">
+      <div class="panel">
+        <h2 id="workbench-heading">Live Claim &amp; DOI Auditor</h2>
+        <p class="panel-desc">Paste any manuscript sentence, paper title, or DOI (<code>10.xxxx/...</code>) to query OpenAlex and Crossref directly from your browser and sign a <code>opencite-provenance/v2</code> receipt.</p>
+        <div id="quick-claim-presets" class="preset-row" role="group" aria-label="Quick audit presets">
+          <button type="button" class="preset-link" data-preset-domain="llm-reliability" data-preset-claim="Verify attribution for Enabling Large Language Models to Generate Text with Citations (Gao et al., 2023, doi:10.18653/v1/2023.emnlp-main.398).">Test 1: Live Verified Paper (EMNLP)</button>
+          <button type="button" class="preset-link preset-danger" data-preset-domain="biomedical-audit" data-preset-claim="Audit clinical claim citing multinational hydroxychloroquine COVID-19 registry analysis in The Lancet (doi:10.1016/S0140-6736(20)31180-6).">Test 2: Retracted Lancet Paper Trap</button>
+          <button type="button" class="preset-link preset-danger" data-preset-domain="llm-reliability" data-preset-claim="Verify LLM-generated Nature citation on autonomous quantum agent consensus (doi:10.1038/s41586-025-99999-x).">Test 3: Hallucinated Fake DOI Trap</button>
+        </div>
+
+        <form id="verify-form" class="verify-form">
+          <label for="claim-input">Claim, Citation Excerpt, or DOI</label>
+          <textarea id="claim-input" rows="3" placeholder="e.g., Retrieval-augmented generation reduces factual hallucination (doi:10.18653/v1/2023.emnlp-main.398)..."></textarea>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="domain-select">Audit Scope</label>
+              <select id="domain-select">
+                <option value="all">All Scholarly Domains (all)</option>
+                <option value="agentic-web">Agentic Web &amp; Browser Security (agentic-web)</option>
+                <option value="llm-reliability">LLM Hallucination &amp; Attribution (llm-reliability)</option>
+                <option value="open-science">Open Science &amp; Reproducibility (open-science)</option>
+                <option value="biomedical-audit">Biomedical &amp; Retraction Watch (biomedical-audit)</option>
+              </select>
+            </div>
+            <button type="submit" id="verify-submit-btn" class="btn-primary">Verify &amp; Sign Receipt</button>
+          </div>
+          <p id="verifier-error" class="error-text" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Signed Provenance Receipt</h2>
+        <div id="receipt-output" class="receipt-box">
+          Submit any claim, citation paragraph, or DOI (10.xxxx/...) on the left to query live OpenAlex &amp; Crossref registries and issue an ECDSA P-256 signed Provenance Receipt.
+        </div>
+        <div class="record-bar">
+          <input id="reviewer-note-input" type="text" maxlength="240" placeholder="Optional reviewer audit note before appending to ledger">
+          <button type="button" id="record-receipt-btn" class="btn-secondary" disabled>Record in Local Ledger</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="corpus" class="section-block" aria-labelledby="corpus-heading">
+      <div class="section-head">
+        <h2 id="corpus-heading">Offline Fallback &amp; Specification Reference Snapshot</h2>
+        <div class="filter-wrap">
+          <label for="corpus-domain-filter">Filter by domain</label>
+          <select id="corpus-domain-filter">
+            <option value="all">All domains</option>
+            <option value="agentic-web">agentic-web</option>
+            <option value="llm-reliability">llm-reliability</option>
+            <option value="open-science">open-science</option>
+            <option value="biomedical-audit">biomedical-audit</option>
+          </select>
+        </div>
+      </div>
+      <div id="corpus-list" class="corpus-list"></div>
+    </section>
+
+    <section id="ledger" class="section-block" aria-labelledby="ledger-heading">
+      <h2 id="ledger-heading">Local Signed Provenance Ledger</h2>
+      <div class="table-scroll">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Entry ID</th>
+              <th>Receipt ID</th>
+              <th>Verdict</th>
+              <th>Score</th>
+              <th>Source Mode</th>
+              <th>Primary Ref</th>
+              <th>Audited Claim</th>
+              <th>Recorded At (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant section-block" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask OpenCite Verifier Node</h2>
+      <p>Chat directly with OpenCite's browser-native agent network to audit DOIs, check retractions, export ECDSA verification keys, or record receipts; external sites such as SynthNet invoke these read capabilities cross-origin via Action Bridge.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

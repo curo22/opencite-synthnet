@@ -1,0 +1,83 @@
+{
+  "brand": "OpenCite Verifier Node",
+  "networks": [
+    {
+      "name": "opencite_verifier",
+      "front_man": "opencite_verifier_agent",
+      "hocon": "./opencite_verifier.network.json",
+      "description": "Audit claims and DOIs against live OpenAlex & Crossref registries, catch fabricated citations and retracted papers, and issue ECDSA P-256 signed Provenance Receipts.",
+      "tags": [
+        "agentified-website",
+        "open-science",
+        "citation-verification",
+        "cryptographic-provenance"
+      ],
+      "sample_queries": [
+        "Verify DOI 10.18653/v1/2023.emnlp-main.398 and report its live citation count and cryptographic signature.",
+        "Audit DOI 10.1016/S0140-6736(20)31180-6 to check whether the study has been retracted.",
+        "Check whether DOI 10.1038/s41586-025-99999-x is a real publication or a fabricated LLM citation.",
+        "Can you modify or delete an existing DOI record on Crossref?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local verifier agents and public read-only cryptographic action bridge only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "opencite_verifier",
+    "front_man": "opencite_verifier_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5156"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "opencite_verifier",
+        "front_man": "opencite_verifier_agent",
+        "aliases": [
+          "opencite_verifier",
+          "opencite_verifier_agent"
+        ],
+        "url": "opencite_verifier"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_verifier_state",
+      "get_issuer_public_key",
+      "verify_claim",
+      "lookup_citation",
+      "stage_verification_draft",
+      "record_provenance_receipt"
+    ]
+  }
+}
